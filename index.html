@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jenn Halbleib — Applied Data Scientist</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f1117;
+    --ink-mid: #2d3142;
+    --ink-soft: #5a5f73;
+    --accent: #1a4fd6;
+    --accent-light: #e8eefb;
+    --rule: #d4d8e8;
+    --bg: #fafaf8;
+    --white: #ffffff;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 13.5px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 820px;
+    margin: 40px auto;
+    background: var(--white);
+    box-shadow: 0 4px 40px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
+    padding: 56px 60px 64px;
+  }
+
+  /* ── HEADER ── */
+  header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 24px;
+    padding-bottom: 28px;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 32px;
+  }
+
+  .name-block h1 {
+    font-family: var(--serif);
+    font-size: 42px;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .name-block .title {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-top: 8px;
+  }
+
+  .contact {
+    text-align: right;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    line-height: 1.9;
+  }
+
+  .contact a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .contact a:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* ── SUMMARY ── */
+  .summary {
+    background: var(--accent-light);
+    border-left: 3px solid var(--accent);
+    padding: 16px 20px;
+    margin-bottom: 32px;
+    font-size: 13.5px;
+    color: var(--ink-mid);
+    line-height: 1.7;
+  }
+
+  /* ── SECTION ── */
+  section { margin-bottom: 28px; }
+
+  .section-label {
+    font-family: var(--sans);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  /* ── SKILLS GRID ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 24px;
+  }
+  .skill-row {
+    font-size: 13px;
+    line-height: 1.5;
+    padding: 4px 0;
+    border-bottom: 1px solid #f0f0ec;
+  }
+  .skill-label {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .skill-value {
+    color: var(--ink-soft);
+  }
+
+  /* ── JOB ── */
+  .job { margin-bottom: 22px; }
+  .job:last-child { margin-bottom: 0; }
+
+  .job-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 3px;
+  }
+
+  .job-title {
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  .job-dates {
+    font-size: 12px;
+    color: var(--ink-soft);
+    white-space: nowrap;
+    font-style: italic;
+  }
+
+  .job-meta {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .job-summary {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+    font-style: italic;
+    line-height: 1.55;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  ul li {
+    font-size: 13px;
+    color: var(--ink-mid);
+    line-height: 1.6;
+    padding: 2px 0 2px 16px;
+    position: relative;
+  }
+
+  ul li::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* ── EDUCATION ── */
+  .edu-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0ec;
+  }
+  .edu-item:last-child { border-bottom: none; }
+
+  .edu-degree {
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  .edu-school {
+    font-size: 12.5px;
+    color: var(--accent);
+    font-weight: 500;
+    margin-top: 2px;
+  }
+
+  .edu-coursework {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 3px;
+    line-height: 1.5;
+  }
+
+  @media print {
+    body { background: white; }
+    .page { box-shadow: none; margin: 0; padding: 36px 48px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <header>
+    <div class="name-block">
+      <h1>Jenn Halbleib</h1>
+      <div class="title">Applied Data Scientist</div>
+    </div>
+    <div class="contact">
+      Seattle, WA<br>
+      <a href="mailto:jennifer.halbleib@gmail.com">jennifer.halbleib@gmail.com</a><br>
+      <a href="https://linkedin.com/in/jenn-halbleib" target="_blank">linkedin.com/in/jenn-halbleib</a><br>
+      <a href="https://github.com/elegant-chaos" target="_blank">github.com/elegant-chaos</a>
+    </div>
+  </header>
+
+  <!-- SUMMARY -->
+  <div class="summary">
+    Applied Data Scientist with 8+ years of experience building AI and ML systems that drive product strategy and improve user outcomes at scale. Deep expertise in translating ambiguous, open-ended questions into well-defined problems — designing experiments, analyzing large datasets, and communicating findings clearly to executives and cross-functional partners. Proven record of deploying statistical and generative AI models into production and advocating for data-driven culture across engineering, product, and UX teams. Passionate about the responsible development of AI for widespread human benefit.
+  </div>
+
+  <!-- COMPETENCIES -->
+  <section>
+    <div class="section-label">Core Competencies</div>
+    <div class="skills-grid">
+      <div class="skill-row"><span class="skill-label">AI &amp; Modeling</span><br><span class="skill-value">Generative AI, LLMs, AI Agents, ML Development, Causal Inference, Time-Series Forecasting, Propensity Modeling, Model Quality &amp; Evaluation</span></div>
+      <div class="skill-row"><span class="skill-label">Product &amp; Strategy</span><br><span class="skill-value">Product Strategy, Experiment Design, A/B Testing, User Engagement Analysis, Personalization, Executive Communication, Cross-Functional Leadership</span></div>
+      <div class="skill-row"><span class="skill-label">Data Science</span><br><span class="skill-value">Statistical Analysis, Feature Engineering, MLOps, Model Monitoring, Data Acquisition &amp; Cleaning, Data Visualization &amp; Storytelling</span></div>
+      <div class="skill-row"><span class="skill-label">Programming</span><br><span class="skill-value">Python (Scikit-learn, Pandas, NumPy, PySpark, Matplotlib), R (Tidyverse, Shiny, Caret, ggplot2), SQL, Bash</span></div>
+      <div class="skill-row" style="grid-column: 1 / -1"><span class="skill-label">Cloud &amp; Tools</span>&nbsp;&nbsp;<span class="skill-value">AWS (SageMaker, SageMaker AI, Redshift, S3, Lambda, QuickSight), Git/GitHub, UNIX/Linux, Jenkins, Vertica EON</span></div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section>
+    <div class="section-label">Work Experience</div>
+
+    <div class="job">
+      <div class="job-header">
+        <div class="job-title">Senior Data Scientist</div>
+        <div class="job-dates">July 2021 – December 2025</div>
+      </div>
+      <div class="job-meta">Amazon Web Services &nbsp;·&nbsp; Seattle, WA</div>
+      <div class="job-summary">Embedded data science partner to product and business teams, designing experiments and building AI/ML systems to understand users and inform product strategy across sales, marketing, and operations.</div>
+      <ul>
+        <li>Translated ambiguous business and product questions into well-defined data science problems — owning full model lifecycle from data acquisition and experiment design through production deployment and MLOps</li>
+        <li>Built and deployed custom generative AI models and AI agents to enhance product decision-making capabilities; served as team AI evangelist and GenAI subject matter expert, advocating for data-driven culture across engineering and product teams</li>
+        <li>Designed and executed experiments to surface user engagement insights, feeding findings back into models to improve personalization and feature adoption</li>
+        <li>Developed demand and revenue forecasting models (ARIMA, exponential smoothing) and causal attribution models to quantify the impact of product and sales actions on user behavior</li>
+        <li>Designed model monitoring and testing libraries tracking feature drift and model stability, ensuring production reliability at scale</li>
+        <li>Communicated findings and modeling methodology to stakeholders at all levels — from engineers to executives — through white-papers, talks, and strategic recommendations</li>
+        <li>Mentored scientists and economists; conducted code and methodology reviews; established team-wide pipeline standards to improve consistency and reproducibility</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <div class="job-title">Data Scientist, Mastery Level</div>
+        <div class="job-dates">June 2018 – June 2021</div>
+      </div>
+      <div class="job-meta">MassMutual &nbsp;·&nbsp; Amherst, MA</div>
+      <div class="job-summary">Data science partner across finance, insurance, marketing, and venture capital — building ML models that personalized user experiences and informed product strategy.</div>
+      <ul>
+        <li>Built ML models spanning retirement portfolio personalization, text sentiment analysis, and propensity-to-purchase scoring using regression, ensemble methods (random forests, GBTs), SVMs, and non-linear optimization (gradient descent, quadratic programming)</li>
+        <li>Designed user-level metrics to quantify model impact (value of new business, lift, cost savings) and inform data-driven product prioritization; implemented models into scalable production pipelines</li>
+        <li>Partnered cross-functionally with product, investing, annuities, and marketing stakeholders to identify opportunities and deliver pragmatic, user-centered solutions; authored white-papers enabling peer review and knowledge transfer</li>
+        <li>Developed deep domain expertise across financial products to strengthen modeling strategy and better serve user needs</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <div class="job-title">Statistics Fellow &amp; Tutor</div>
+        <div class="job-dates">January 2017 – June 2018</div>
+      </div>
+      <div class="job-meta">Amherst College &nbsp;·&nbsp; Amherst, MA</div>
+      <ul>
+        <li>Led original research analyzing post-graduation student outcomes to identify systemic disparities; designed and taught workshops on statistics, ML, and programming</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section>
+    <div class="section-label">Education</div>
+    <div class="edu-item">
+      <div>
+        <div class="edu-degree">M.S. in Computer Science</div>
+        <div class="edu-school">University of Massachusetts, Amherst</div>
+        <div class="edu-coursework">Machine Learning · Algorithms for Data Science · Probabilistic Graphical Models · Applied Statistics &amp; Data Analysis · Software Engineering · AI Tools for Explanatory &amp; Tutoring Systems · Internet Law &amp; Policy</div>
+      </div>
+    </div>
+    <div class="edu-item">
+      <div>
+        <div class="edu-degree">B.A. in Statistics <em style="font-size:13px; color: var(--ink-soft)">with Distinction</em></div>
+        <div class="edu-school">Amherst College</div>
+        <div class="edu-coursework">Probability · Theoretical Statistics · Advanced Data Analysis · Linear Algebra · Stochastic Processes · Real Analysis · Data Structures · Statistical Principles &amp; Ethics</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
